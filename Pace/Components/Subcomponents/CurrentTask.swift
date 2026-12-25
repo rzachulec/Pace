@@ -24,7 +24,7 @@ struct CurrentTask: View {
     @State private var fillOpacity: Double = 0
 
     // Tune these at the demo:
-    private static let appearDuration: Double = 1.2
+    private static let appearDuration: Double = 1.8
     private static let appearBounce:   Double = 0.10
     private static let appearDelay:    Double = 0.2
 
@@ -72,7 +72,7 @@ struct CurrentTask: View {
             .delay(Self.appearDelay)
         ) {
             animatedProgress = target
-            fillOpacity      = target > 0 ? 0.3 : 0
+            fillOpacity      = target > 0 ? 0.5 : 0
         }
     }
 
@@ -86,6 +86,7 @@ struct CurrentTask: View {
         tileContent(current: current, next: next)
             .frame(maxWidth: .infinity)
             .frame(height: 100)
+			.background(Color.gray.opacity(0.2))
             .background { fillBar(current: current) }
             .clipShape(RoundedRectangle(cornerRadius: 20))
             .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(.gray, lineWidth: 1))

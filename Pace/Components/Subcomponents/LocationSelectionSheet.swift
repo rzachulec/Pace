@@ -138,8 +138,8 @@ struct LocationSelectionSheet: View {
                 searchViewModel.updateQuery(newValue)
             }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                ToolbarItem(placement: .confirmationAction) {
+					Button(role: .cancel) { dismiss() }
                 }
                 
                 if !searchText.isEmpty {

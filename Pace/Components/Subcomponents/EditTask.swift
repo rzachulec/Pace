@@ -103,7 +103,9 @@ struct EditTask: View {
             .navigationTitle("Edit Task")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                Button(role: .close) { dismiss() }
+				ToolbarItem(placement: .confirmationAction) {
+					Button(role: .close) { dismiss() }
+				}
             }
             .onAppear { loadEventData() }
             .alert(Text("\(calendarManager.alertTitle)"), isPresented: $calendarManager.showAlert) {

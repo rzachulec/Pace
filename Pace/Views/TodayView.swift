@@ -35,8 +35,7 @@ private struct DayProgressBadge: View {
     @State private var animatedPct: Double = 0
     @State private var colorOpacity: Double = 0
 
-    // Tune these to adjust the animation at the demo:
-    private static let appearDuration: Double = 1.0
+    private static let appearDuration: Double = 1.8
     private static let appearBounce:   Double = 0.15
     private static let appearDelay:    Double = 0.3
 
@@ -52,20 +51,17 @@ private struct DayProgressBadge: View {
                     .font(.system(size: 32, weight: .bold))
                     .foregroundColor(.white)
                     .contentTransition(.numericText())
-                    .animation(.easeInOut(duration: 0.5), value: stateManager.percentageOfDay)
+					.animation(.easeInOut(duration: 0.5), value: stateManager.percentageOfDay)
             }
             .frame(width: 115, height: 100)
-            .background(
-                // Plain Color (no corner radius of its own) fills from the bottom;
-                // the outer clipShape applies the rounding to the whole badge at once,
-                // so there's no floating rounded rectangle at partial fill levels.
-                ZStack(alignment: .bottom) {
-                    Color.gray.opacity(0.5)
-                    Color.fromAccentName(accentColorName).opacity(colorOpacity)
-                        .frame(height: 100 * animatedPct)
-                }
-            )
+            .background(alignment: .bottom) {
+                Color.fromAccentName(accentColorName).opacity(colorOpacity)
+                    .frame(height: 100 * animatedPct)
+            }
             .clipShape(RoundedRectangle(cornerRadius: 20))
+			.overlay(RoundedRectangle(cornerRadius: 20)
+				.strokeBorder(.gray, lineWidth: 1)
+			)
         }
         .buttonStyle(.plain)
         .onAppear {
@@ -81,7 +77,7 @@ private struct DayProgressBadge: View {
             }
         }
         .onChange(of: stateManager.percentageOfDay) { _, newVal in
-            withAnimation(.easeInOut(duration: 0.5)) {
+			withAnimation(.easeInOut(duration: 0.5)) {
                 animatedPct = Double(newVal) / 100.0
             }
         }

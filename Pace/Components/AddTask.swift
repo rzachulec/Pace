@@ -123,7 +123,9 @@ struct AddTask: View {
                 .navigationTitle("New Task")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    Button(role: .close) { showAddTask = false }
+					ToolbarItem(placement: .confirmationAction) {
+						Button(role: .close) { showAddTask = false }
+					}
                 }
                 .alert(Text("\(calendarManager.alertTitle)"), isPresented: $calendarManager.showAlert) {
                     Button("Cancel", role: .cancel) {}
